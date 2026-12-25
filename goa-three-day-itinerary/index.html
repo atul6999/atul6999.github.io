@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Goa Three Day Itinerary · 7–10 January</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sea-deep: #0a3d42;
+      --sea-mid: #1a6b6f;
+      --sand: #f4ebe0;
+      --sand-dark: #e8d9c8;
+      --coral: #e07a5f;
+      --mango: #f2cc8f;
+      --ink: #1c2829;
+      --muted: #5c6b6d;
+      --white: #fffef9;
+      --radius: 14px;
+      --shadow: 0 12px 40px rgba(10, 61, 66, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero img, .day-card { animation: none; }
+    }
+
+    body {
+      margin: 0;
+      font-family: "Outfit", system-ui, sans-serif;
+      font-weight: 400;
+      color: var(--ink);
+      background: var(--sand);
+      line-height: 1.6;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 0.75rem 1rem;
+      background: var(--sea-deep);
+      color: var(--white);
+      z-index: 100;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    /* —— Hero —— */
+    .hero {
+      position: relative;
+      min-height: 72vh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      background: var(--sea-deep);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 61, 66, 0.35) 0%,
+        rgba(10, 61, 66, 0.85) 75%,
+        var(--sea-deep) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 3rem;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mango);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+  .hero h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.75rem, 8vw, 4.5rem);
+      font-weight: 700;
+      color: var(--white);
+      margin: 0 0 0.25rem;
+      line-height: 1.05;
+    }
+
+    .hero-dates {
+      font-size: 1.25rem;
+      color: rgba(255, 254, 249, 0.88);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: rgba(255, 254, 249, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 254, 249, 0.2);
+      backdrop-filter: blur(6px);
+    }
+
+    /* —— Layout —— */
+    .layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .layout {
+        grid-template-columns: 220px 1fr;
+        align-items: start;
+        gap: 3rem;
+      }
+    }
+
+    /* —— Sticky nav ribbon —— */
+    .journey-nav {
+      position: sticky;
+      top: 1rem;
+      z-index: 10;
+    }
+
+    .journey-nav-inner {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--sand-dark);
+    }
+
+    .journey-nav h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.1rem;
+      margin: 0 0 1rem;
+      color: var(--sea-deep);
+    }
+
+    .journey-nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--sand-dark);
+      transition: color 0.2s;
+    }
+
+    .journey-nav a:last-child { border-bottom: none; }
+
+    .journey-nav a:hover,
+    .journey-nav a.is-active {
+      color: var(--sea-mid);
+    }
+
+    .journey-nav .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sand-dark);
+      flex-shrink: 0;
+    }
+
+    .journey-nav a.is-active .dot {
+      background: var(--coral);
+      box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.35);
+    }
+
+    @media (max-width: 899px) {
+      .journey-nav {
+        position: static;
+      }
+      .journey-nav-inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        align-items: center;
+      }
+      .journey-nav h2 { width: 100%; margin-bottom: 0.25rem; }
+      .journey-nav a {
+        border: none;
+        padding: 0.35rem 0.75rem;
+        background: var(--sand);
+        border-radius: 999px;
+      }
+    }
+
+    main { min-width: 0; }
+
+    .section {
+      margin-bottom: 3rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--sea-deep);
+      margin: 0;
+    }
+
+    .section-header p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--sand-dark);
+    }
+
+    .overview-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .overview-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .overview-list strong {
+      color: var(--sea-mid);
+      min-width: 5.5rem;
+      font-weight: 500;
+    }
+
+  /* Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--sand-dark);
+    }
+
+    .data-table th {
+      font-weight: 500;
+      color: var(--sea-deep);
+      background: var(--sand);
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* Day cards */
+    .day-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--sand-dark);
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 1.5rem;
+    }
+
+    .day-card-header {
+      padding: 1.5rem 1.5rem 0;
+    }
+
+    .day-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .day-badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--coral);
+      font-weight: 600;
+    }
+
+    .day-region {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .day-card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      margin: 0 0 0.25rem;
+      color: var(--sea-deep);
+    }
+
+    .day-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin: 0 0 1rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      background: var(--sand-dark);
+    }
+
+    @media (min-width: 600px) {
+      .gallery { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .day-body {
+      padding: 1.5rem;
+    }
+
+    .stay-callout {
+      background: linear-gradient(135deg, var(--sea-deep), var(--sea-mid));
+      color: var(--white);
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .stay-callout strong { color: var(--mango); }
+
+    .timeline {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      counter-reset: step;
+    }
+
+    .timeline > li {
+      position: relative;
+      padding-left: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-left: 2px solid var(--sand-dark);
+      margin-left: 0.6rem;
+    }
+
+    .timeline > li:last-child {
+      border-left-color: transparent;
+      padding-bottom: 0;
+    }
+
+    .timeline > li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: -0.65rem;
+      top: 0;
+      width: 1.35rem;
+      height: 1.35rem;
+      background: var(--coral);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 600;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    .timeline h4 {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--sea-deep);
+    }
+
+    .timeline ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .timeline .note {
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--sand);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      list-style: none;
+      padding-left: 0.85rem;
+    }
+
+    .timeline .note strong { color: var(--coral); }
+
+    /* Checklist */
+    .checklist-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--sand-dark);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sea-mid), var(--coral));
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .progress-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--sea-deep);
+      white-space: nowrap;
+    }
+
+    .checklist-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .checklist-group h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 0.65rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin-top: 0.15rem;
+      accent-color: var(--sea-mid);
+      cursor: pointer;
+    }
+
+    .check-item span {
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .check-item input:checked + span {
+      color: var(--muted);
+      text-decoration: line-through;
+      text-decoration-color: var(--sand-dark);
+    }
+
+    .check-actions {
+      margin-top: 1rem;
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn-ghost {
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--sand-dark);
+      background: var(--sand);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--sea-mid);
+      color: var(--sea-deep);
+    }
+
+    /* Map */
+    .map-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 700px) {
+      .map-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    .map-embed {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--sand-dark);
+      min-height: 320px;
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      border: 0;
+    }
+
+    .place-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .place-list li {
+      border-bottom: 1px solid var(--sand-dark);
+      padding: 0.65rem 0;
+    }
+
+    .place-list a {
+      color: var(--sea-mid);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    .place-list a:hover { text-decoration: underline; }
+
+    .place-list .rating {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    footer.tagline {
+      text-align: center;
+      padding: 2rem 1.5rem 3rem;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--sea-deep);
+      max-width: 36rem;
+      margin: 0 auto;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--coral);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to itinerary</a>
+
+  <header class="hero">
+    <div class="hero-media">
+      <img
+        src="https://images.openai.com/static-rsc-4/ObeFVwGF4B8crpKmPN0SIotgFPb_X7WVp7yRj6U1PxS_RqKceWyTrsL_pLn_NKO0I5gQ9RtdP6VD9WQzyYSq5xNgZWWGRFatk1azokZCQDtQW2zhymR8ZQ4Q1z2GNzdKH3pPOaqD4_DwlYRH1aDtvLVfCYNcWPrcteDhi0uOQ_Q?purpose=inline"
+        alt="Goa coastline and resort"
+        width="1600"
+        height="900"
+      />
+    </div>
+    <div class="hero-gradient" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">🌴 Goa</p>
+      <h1>Trip itinerary</h1>
+      <p class="hero-dates">7 January – 10 January</p>
+      <div class="pill-row">
+        <span class="pill">South Goa · 7–8 Jan</span>
+        <span class="pill">North Goa · 9–10 Jan</span>
+        <span class="pill">Innova Hycross</span>
+        <span class="pill">Beach hut + villa</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="journey-nav" aria-label="Trip sections">
+      <div class="journey-nav-inner">
+        <h2>On this trip</h2>
+        <a href="#overview"><span class="dot"></span> Overview</a>
+        <a href="#flights"><span class="dot"></span> Flights</a>
+        <a href="#day-1"><span class="dot"></span> Day 1</a>
+        <a href="#day-2"><span class="dot"></span> Day 2</a>
+        <a href="#day-3"><span class="dot"></span> Day 3</a>
+        <a href="#day-4"><span class="dot"></span> Day 4</a>
+        <a href="#checklist"><span class="dot"></span> Checklist</a>
+        <a href="#route"><span class="dot"></span> Route map</a>
+      </div>
+    </nav>
+
+    <main id="main">
+      <section id="overview" class="section">
+        <div class="section-header">
+          <h2>Trip overview</h2>
+          <p>Beach days in the south, nightlife in the north.</p>
+        </div>
+        <div class="card">
+          <ul class="overview-list">
+            <li><strong>7–8 Jan</strong> South Goa — beaches, picnic, sunset fort</li>
+            <li><strong>9–10 Jan</strong> North Goa — villa, sundowner, party night</li>
+            <li><strong>Travel</strong> Innova Hycross (₹3,500/day)</li>
+            <li><strong>Stay</strong> Beach hut + private villa with pool</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="flights" class="section">
+        <div class="section-header">
+          <h2>✈️ Flights &amp; transport</h2>
+        </div>
+        <div class="card" style="margin-bottom: 1rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Journey</th>
+                <th scope="col">Date &amp; time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lucknow → Goa</td>
+                <td>6 Jan, 11:55 PM</td>
+              </tr>
+              <tr>
+                <td>Arrival at Goa (MOPA)</td>
+                <td>7 Jan, 5:00 AM</td>
+              </tr>
+              <tr>
+                <td>Goa → Lucknow</td>
+                <td>10 Jan, 2:20 PM</td>
+              </tr>
+              <tr>
+                <td>Arrival at Lucknow</td>
+                <td>10 Jan, 5:35 PM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <ul class="overview-list">
+            <li><strong>Pickup</strong> MOPA Airport</li>
+            <li><strong>Vehicle</strong> Innova Hycross</li>
+            <li><strong>Rental</strong> ₹3,500/day</li>
+            <li><strong>Return</strong> Drop at MOPA Airport</li>
+          </ul>
+        </div>
+      </section>
+
+      <article id="day-1" class="day-card">
+        <div class="day-card-header">
+          <div class="day-meta">
+            <span class="day-badge">📍 Day 1</span>
+            <span class="day-region">7 January · South Goa</span>
+          </div>
+          <h3>Arrival &amp; beach exploration</h3>
+          <p class="day-subtitle">Patnem, Palolem, and shack dinners</p>
+        </div>
+        <div class="gallery">
+          <img src="https://images.openai.com/static-rsc-4/zFNgsHHMF5yl2suyG5TiIP7qaHSTKWKwm-IGk_w4CPLk5tmFB3qLFCEfVb1cJNEz2KoaBh5fFPzfPMeyk721eEJkvfrq1FJjU4NLrq2CwlfcTGS2Wn5hlefzxiZqN1ULEe8EE1ynRBKpWHfgNKsodT12HlOU6a_1DkXrYSXy3TmO2ATmyOJCnefWrizk-o0I?purpose=inline" alt="Patnem beach aerial view" loading="lazy" />
+          <img src="https://images.openai.com/static-rsc-4/2M49rtPy_uCy3Ts6KUVUgFZ8G4pTTJTES94UNusafB93bkQVvn5tqfk8VZvE6g0tnSDFbpKj6neT3Z8DFjynPKpFAKgarP21l-yMOSztKSlqfKlkPVdG4IA9SDjCUVurgE6MbxlVMJJb4FZwvW72B0AIrat5B3KQ5AAeuw5a1qQ?purpose=inline" alt="Goa beach scenery" loading="lazy" />
+          <img src="https://images.openai.com/static-rsc-4/Gw9wCXb-NDB8y0QKO-EjJ15VEi0zYNZ5cLawNXQzqJjFEcZxSvxP4oCO-QEJcf_13hSCJDFzcG6wUU0OuSOdfs6x84ZfslcYCIpy_TZNy0-sbYJbQp1vg4wwC3u0QTxLBhVdeoQ6chpWaRm4pBFJI_qN8XTW4YPOrFV4PnquoO4?purpose=inline" alt="Patnem beach" loading="lazy" />
+          <img src="https://images.openai.com/static-rsc-4/CFDYXFeFkGE1AAMZDxN0i3ExED4bvGfvb9X3GB272EQFaUoq2yyqPnMFS1l27-mwOEtdvPw6-vnLbipsOGxjzGtrkP-O755a7oE-fETuK1Gb_6bwTl72XHm-7L8F2v7ycJfdFmxdpaY70EayjAuZtLxpHsngkYzLCoZ7pPhjdiCTxUZFBCitcv3ErFYBCZNq?purpose=inline" alt="Palolem beach drone view" loading="lazy" />
+        </div>
+        <div class="day-body">
+          <div class="stay-callout">
+            <strong>Stay:</strong> Beach hut / beachside stay — close to the sand so everyone can dip in and out all day.
+          </div>
+          <ol class="timeline">
+            <li>
+              <h4>Early morning — Arrival &amp; relaxation</h4>
+              <ul>
+                <li>Arrive at MOPA Airport at 5:00 AM</li>
+                <li>Pick up the rental car</li>
+                <li>Head towards South Goa</li>
+                <li>Relax at the beach before hotel check-in</li>
+              </ul>
+            </li>
+            <li>
+              <h4>10:00 AM – 12:00 PM — Hotel check-in</h4>
+              <ul>
+                <li>Check in at the beach hut</li>
+                <li>Rest for 2–3 hours</li>
+              </ul>
+            </li>
+            <li>
+              <h4>Lunch at Zest Patnem</h4>
+              <ul>
+                <li>Lunch at Zest Patnem</li>
+              </ul>
+              <p class="note"><strong>Reservation required.</strong></p>
+            </li>
+            <li>
+              <h4>Explore Patnem Beach</h4>
+              <ul>
+                <li>Laid-back vibe, popular with international travellers</li>
+              </ul>
+            </li>
+            <li>
+              <h4>Beachside relaxation</h4>
+              <ul>
+                <li>Grab a shack, enjoy the views, order snacks</li>
+              </ul>
+            </li>
+            <li>
+              <h4>Optional — Palolem activities</h4>
+              <ul>
+                <li>Kayaking, water sports, more beach time</li>
+              </ul>
+            </li>
+            <li>
+              <h4>Dinner at Palolem Beach</h4>
+              <ul>
+                <li>Pick a beach shack — possible fire show!</li>
+              </ul>
+            </li>
+            <li>
+              <h4>Return to hotel</h4>
+              <ul>
+                <li>Head back and call it a night</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <article id="day-2" class="day-card">
+        <div class="day-card-header">
+          <div class="day-meta">
+            <span class="day-badge">📍 Day 2</span>
+            <span class="day-region">8 January · South Goa</span>
+          </div>
+          <h3>Nature, picnic &amp; sunset</h3>
+          <p class="day-subtitle">Kakolem, Cabo de Rama, The Cape Goa</p>
+        </div>
+        <div class="gallery">
+          <img src="https://images.openai.com/static-rsc-4/h4U9jB8DbyU4JXNvFHhLwxv_ue66iS_YsYWGMUskF4Cv39CHeLnziSpEQIuTkDwVAhtSYQc3MoqkOQ_aok0u2g-5877hZhdNa9TF7CkFaFmgZF4dmrjcLVLhd2UUCHiN6zujWlCccUcWZkw2RUiHyRCtfpUDJYcurFhiFi5TE7Q?purpose=inline" alt="Goa adventure and coastline" loading="lazy" />
+          <img src="https://images.openai.com/static-rsc-4/aEU0_5L5FbcO9f8UOT9po9XJItNo93lQ2H8zv3X3NpB80xjsSPegRyI4MFv1kjbJIYI1x54fQuRzj-_2AkA0D2j0gSssD4DPsyFyxzEN2FY54pMPuxiiHhyq4a-P7wPoy8xjU2B2QkW9qQs5llZPZnWzHDCM78qqHZVVygIk1Us?purpose=inline" alt="Cuncolim historical sites" loading="lazy" />
+          <img src="https://images.openai.com/static-rsc-4/sBaLTA9igGg4FRbyKogzMAYXWCSLRv82Sy3PWtmboekyMEXgL53q5ev2BtY9dlaJ8lBVqiuwh0lpyg-EpBp7k6cbnb22ozam5l9imjClAhRkUsI5wJ4IDUEExENSITLZvAKo1zD-yWSohr02_0sxXX8rQGFiiO1Me5xuP398MMs?purpose=inline" alt="The Cape Goa" loading="lazy" />
+        </div>
+        <div class="day-body">
+          <ol class="timeline">
+            <li>
+              <h4>Early morning — Beach walk / dolphin watching</h4>
+              <ul>
+                <li>Stroll on the beach, or book a dolphin-watching cruise</li>
+              </ul>
+            </li>
+            <li>
+              <h4>Breakfast</h4>
+              <ul>
+                <li>Breakfast at the stay</li>
+              </ul>
+            </li>
+            <li>
+              <h4>Afternoon — Kakolem Beach (Tiger Beach)</h4>
+              <ul>
+                <li>Relaxed beach picnic</li>
+              </ul>
+              <p class="note"><strong>Carry:</strong> towels, refreshments, beers &amp; Coke, snacks, sunscreen</p>
+            </li>
+            <li>
+              <h4>Sunset at Cabo de Rama</h4>
+              <ul>
+                <li>Cabo de Rama Fort</li>
+                <li>Sunset at The Cape Goa</li>
+              </ul>
+              <p class="note"><strong>Reserve The Cape Goa in advance.</strong></p>
+            </li>
+            <li>
+              <h4>Dinner</h4>
+              <ul>
+                <li>Beach shack — follow the best vibe</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <article id="day-3" class="day-card">
+        <div class="day-card-header">
+          <div class="day-meta">
+            <span class="day-badge">🚗 Day 3</span>
+            <span class="day-region">9 January · South → North</span>
+          </div>
+          <h3>Transit &amp; party night</h3>
+          <p class="day-subtitle">Martin's Corner, Anjuna sundowner, Vagator</p>
+        </div>
+        <div class="gallery">
+          <img src="https://images.openai.com/static-rsc-4/iwGMYOYszBHQdVRymPwxoIM1-vGfSXzFFGEBaQc4uwM7MZfz6frW5yx-mxmyjYS-pfs2MZpMJThRPTjMxGvkRXo82JLFNZ15I6ZoserIsG6jXeVTAlv13GfV6RGMkS5tsXIrdPo0AU4wl2muFZu29W6WgAo7FuWEZpIQgaPhY3Y?purpose=inline" alt="Goa restaurants" loading="lazy" />
+          <img src="https://images.openai.com/static-rsc-4/8D9Q5WwqJBy3kHXCev4pMm-fcvKZIRDKcMdhp_1hxElIj5CwXkDK-clpVhfIlMh_QNKjky5ZsRHXEYvgAM2iiEv3hQlHP3nVvPrAEXBzyDFouviaNsM6TR9DlmBpRN6c3bZYkplVJpYomwYIGI2YsRp1s95AqfHt4AZNq0N9LD0?purpose=inline" alt="Anjuna beach cafe" loading="lazy" />
+          <img src="https://images.openai.com/static-rsc-4/2cGCGiI-qaZKQ2tqoopea3RP-ynO2ZQ-i6nfu4kBelM_mXDWb_PkpQytmErEutvCR8wTr3lUcIspMGFlOZuJN1fbrxR2uyZUcLjF797iH_3OgmQk6JDnzqWFxTm_sUe8AfQ_XsR2s_VXVhenKjvCoAumH47xIbhMi2ZBZIdnD2A?purpose=inline" alt="Salud Goa" loading="lazy" />
+        </div>
+        <div class="day-body">
+          <ol class="timeline">
+            <li>
+              <h4>Morning / afternoon — Checkout &amp; transit</h4>
+              <ul>
+                <li>Check out from South Goa stay</li>
+                <li>Drive to North Goa</li>
+                <li>Lunch at Martin's Corner</li>
+              </ul>
+            </li>
+            <li>
+              <h4>North Goa — Villa stay</h4>
+              <ul>
+                <li>Check in to private villa with swimming pool</li>
+                <li>Settle in</li>
+              </ul>
+            </li>
+            <li>
+              <h4>Evening — Sundowner</h4>
+              <ul>
+                <li>Anjuna — sundowner at Anjuna Cafe</li>
+              </ul>
+            </li>
+            <li>
+              <h4>Night — Party</h4>
+              <ul>
+                <li>Vagator nightlife</li>
+                <li>Return to villa late</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <article id="day-4" class="day-card">
+        <div class="day-card-header">
+          <div class="day-meta">
+            <span class="day-badge">🏡 Day 4</span>
+            <span class="day-region">10 January · North Goa</span>
+          </div>
+          <h3>Relax &amp; departure</h3>
+          <p class="day-subtitle">Pool morning, then MOPA</p>
+        </div>
+        <div class="gallery" style="grid-template-columns: 1fr 1fr;">
+          <img src="https://images.openai.com/static-rsc-4/wvhXOH29yoao-i7aenBoLAZ8spnj8nCsYK6gityxQf7pDHgoJMdKuJN8BdVaaMHwaJMN2YpyAtN8qZ8Ao4POhGQ3njaUgpk_k1pXdPiAbafldD-lF5CqHgn6lBa9CwZmfdb2NC5tPhVbZirNDleReYzD0H-K3r1fTylcL2EKuf0?purpose=inline" alt="Turtle Villas Goa" loading="lazy" />
+        </div>
+        <div class="day-body">
+          <ol class="timeline">
+            <li>
+              <h4>Morning at the villa</h4>
+              <ul>
+                <li>Breakfast at the villa</li>
+                <li>Swimming pool session</li>
+                <li>Relax and pack</li>
+                <li>Check out and leave for MOPA Airport</li>
+              </ul>
+            </li>
+            <li>
+              <h4>Flight back</h4>
+              <ul>
+                <li>Goa → Lucknow: 2:20 PM</li>
+                <li>Lucknow arrival: 5:35 PM</li>
+              </ul>
+            </li>
+          </ol>
+          <p style="margin: 1rem 0 0; font-size: 0.9rem;">
+            <a href="https://goashoa.wordpress.com/2015/04/17/turtle-villas-goa/" target="_blank" rel="noopener">Turtle Villas Goa — reference</a>
+          </p>
+        </div>
+      </article>
+
+      <section id="checklist" class="section">
+        <div class="section-header">
+          <h2>📌 Bookings &amp; checklist</h2>
+          <p>Progress saves in this browser.</p>
+        </div>
+        <div class="card">
+          <div class="checklist-progress">
+            <div class="progress-bar" aria-hidden="true">
+              <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-label" id="progressLabel">0 / 13</span>
+          </div>
+
+          <div class="checklist-group">
+            <h3>Stays &amp; transport</h3>
+            <label class="check-item"><input type="checkbox" data-id="stay-south" /><span>Book South Goa beach hut (7–9 Jan)</span></label>
+            <label class="check-item"><input type="checkbox" data-id="stay-north" /><span>Book North Goa private villa (9–10 Jan)</span></label>
+            <label class="check-item"><input type="checkbox" data-id="car" /><span>Confirm Innova Hycross rental at ₹3,500/day</span></label>
+            <label class="check-item"><input type="checkbox" data-id="airport" /><span>Confirm airport pickup and drop</span></label>
+          </div>
+
+          <div class="checklist-group">
+            <h3>Restaurants &amp; experiences</h3>
+            <label class="check-item"><input type="checkbox" data-id="zest" /><span>Reserve lunch at Zest Patnem</span></label>
+            <label class="check-item"><input type="checkbox" data-id="cape" /><span>Reserve sunset at The Cape Goa</span></label>
+            <label class="check-item"><input type="checkbox" data-id="dolphin" /><span>Check dolphin-watching cruise availability</span></label>
+            <label class="check-item"><input type="checkbox" data-id="kayak" /><span>Check kayaking &amp; water sports at Palolem</span></label>
+            <label class="check-item"><input type="checkbox" data-id="party" /><span>Shortlist Anjuna sundowner cafe &amp; Vagator venue</span></label>
+          </div>
+
+          <div class="checklist-group">
+            <h3>Travel essentials</h3>
+            <label class="check-item"><input type="checkbox" data-id="picnic" /><span>Pack towels &amp; picnic gear for Kakolem</span></label>
+            <label class="check-item"><input type="checkbox" data-id="sun" /><span>Carry sunscreen and beachwear</span></label>
+            <label class="check-item"><input type="checkbox" data-id="tickets" /><span>Keep flight tickets and hotel bookings handy</span></label>
+            <label class="check-item"><input type="checkbox" data-id="times" /><span>Confirm hotel check-in and checkout timings</span></label>
+          </div>
+
+          <div class="check-actions">
+            <button type="button" class="btn-ghost" id="resetChecklist">Reset checklist</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="route" class="section">
+        <div class="section-header">
+          <h2>🗺️ Trip route</h2>
+          <p>Key stops from MOPA through South and North Goa.</p>
+        </div>
+        <div class="map-grid">
+          <div class="map-embed">
+            <iframe
+              title="Goa trip map"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d98271.5!2d73.85!3d15.35!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1703520000000!5m2!1sen!2sin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="card">
+            <ul class="place-list">
+              <li>
+                <a href="https://maps.google.com/?q=Manohar+International+Airport+MOPA+Goa" target="_blank" rel="noopener">Manohar International Airport (MOPA)</a>
+                <div class="rating">★ 4.6 · International airport</div>
+              </li>
+              <li>
+                <a href="https://maps.google.com/?q=Patnem+Beach+Goa" target="_blank" rel="noopener">Patnem Beach</a>
+                <div class="rating">★ 4.7 · Beach</div>
+              </li>
+              <li>
+                <a href="https://maps.google.com/?q=Zest+Patnem+Goa" target="_blank" rel="noopener">Zest Patnem</a>
+                <div class="rating">★ 4.6 · Vegetarian restaurant</div>
+              </li>
+              <li>
+                <a href="https://maps.google.com/?q=Palolem+Beach+Goa" target="_blank" rel="noopener">Palolem Beach</a>
+                <div class="rating">★ 4.5 · Tourist attraction</div>
+              </li>
+              <li>
+                <a href="https://maps.google.com/?q=Kakolem+Beach+Goa" target="_blank" rel="noopener">Kakolem Beach</a>
+                <div class="rating">★ 4.7 · Beach</div>
+              </li>
+              <li>
+                <a href="https://maps.google.com/?q=The+Cape+Goa+Cabo+de+Rama" target="_blank" rel="noopener">The Cape Goa</a>
+                <div class="rating">★ 3.7 · Hotel / sunset</div>
+              </li>
+              <li>
+                <a href="https://maps.google.com/?q=Martin%27s+Corner+Goa" target="_blank" rel="noopener">Martin's Corner</a>
+                <div class="rating">★ 4.1 · Seafood restaurant</div>
+              </li>
+              <li>
+                <a href="https://maps.google.com/?q=Anjuna+Beach+Goa" target="_blank" rel="noopener">Anjuna</a>
+                <div class="rating">★ 4.4 · Beach</div>
+              </li>
+              <li>
+                <a href="https://maps.google.com/?q=Vagator+Beach+Goa" target="_blank" rel="noopener">Vagator</a>
+                <div class="rating">★ 4.5 · Tourist attraction</div>
+              </li>
+            </ul>
+            <p style="margin: 1rem 0 0; font-size: 0.85rem; color: var(--muted);">
+              <a href="https://www.google.com/maps/dir/MOPA+Airport+Goa/Patnem+Beach/Palolem+Beach/Kakolem+Beach/Anjuna+Vagator/MOPA+Airport+Goa" target="_blank" rel="noopener">Open full route in Google Maps →</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <p class="tagline">A trip that balances beach relaxation, good food, scenic sunsets, adventure, and nightlife. 🌊</p>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "goa-trip-checklist-v1";
+      const inputs = document.querySelectorAll(".check-item input[data-id]");
+      const fill = document.getElementById("progressFill");
+      const label = document.getElementById("progressLabel");
+      const total = inputs.length;
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function updateProgress() {
+        const done = [...inputs].filter((i) => i.checked).length;
+        const pct = total ? (done / total) * 100 : 0;
+        fill.style.width = pct + "%";
+        label.textContent = done + " / " + total + " completed";
+      }
+
+      const state = loadState();
+      inputs.forEach((input) => {
+        if (state[input.dataset.id]) input.checked = true;
+        input.addEventListener("change", () => {
+          const next = loadState();
+          next[input.dataset.id] = input.checked;
+          saveState(next);
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      document.getElementById("resetChecklist").addEventListener("click", () => {
+        if (!confirm("Clear all checklist items?")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        inputs.forEach((i) => { i.checked = false; });
+        updateProgress();
+      });
+
+      const navLinks = document.querySelectorAll(".journey-nav a[href^='#']");
+      const sections = [...navLinks].map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                const id = "#" + e.target.id;
+                navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === id));
+              }
+            });
+          },
+          { rootMargin: "-20% 0px -60% 0px", threshold: 0 }
+        );
+        sections.forEach((s) => obs.observe(s));
+      }
+    })();
+  </script>
+</body>
+</html>
