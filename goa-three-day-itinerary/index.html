@@ -565,6 +565,50 @@
       border: 0;
     }
 
+    .saved-route-map {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--sand-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .saved-route-map img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .saved-route-map figcaption {
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .pin-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+      gap: 0.35rem 1rem;
+      margin: 0.75rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.85rem;
+    }
+
+    .pin-legend li {
+      display: flex;
+      gap: 0.45rem;
+      align-items: baseline;
+    }
+
+    .pin-legend .n {
+      font-weight: 600;
+      color: var(--coral);
+      min-width: 1.25rem;
+    }
+
     .place-list {
       list-style: none;
       padding: 0;
@@ -973,6 +1017,31 @@
           <h2>🗺️ Trip route</h2>
           <p>Key stops from MOPA through South and North Goa.</p>
         </div>
+        <figure class="saved-route-map">
+          <img
+            src="goa-route-map.png"
+            alt="Google Maps of Goa with numbered pins for airport, Agonda, beaches, restaurants, and Vagator nightlife"
+            width="1572"
+            height="2030"
+            loading="lazy"
+          />
+          <figcaption>
+            Your saved route map (numbered pins).
+            <ul class="pin-legend">
+              <li><span class="n">2</span> Cuba Patnem (Patnem)</li>
+              <li><span class="n">3</span> Cabo de Rama Fort</li>
+              <li><span class="n">4</span> DPedro</li>
+              <li><span class="n">5</span> MOPA Airport</li>
+              <li><span class="n">7</span> Palolem Beach</li>
+              <li><span class="n">8</span> Kakolem Beach</li>
+              <li><span class="n">9</span> Martin's Corner</li>
+              <li><span class="n">10</span> The Cape Goa</li>
+              <li><span class="n">11</span> Anjuna Beach</li>
+              <li><span class="n">12</span> Vagator</li>
+              <li><span class="n">—</span> Agonda (your South stay)</li>
+            </ul>
+          </figcaption>
+        </figure>
         <div class="map-grid">
           <div class="map-embed">
             <iframe
